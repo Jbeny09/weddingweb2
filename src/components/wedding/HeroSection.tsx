@@ -43,7 +43,7 @@ const HeroSection = () => {
               <h3 className="font-display text-5xl md:text-6xl text-primary mb-2">Laras</h3>
               <p className="font-heading text-lg text-muted-foreground">Laras Setiawati</p>
               <p className="font-body text-sm text-muted-foreground mt-1">
-                Putri dari Bpk. Beni Setia Budi & Ibu Harfidanellyta
+                Putri Bungsu Dari Bapak Bachtiar.ar & Ibu Rismawati
               </p>
             </div>
 
@@ -61,7 +61,7 @@ const HeroSection = () => {
               <h3 className="font-display text-5xl md:text-6xl text-primary mb-2">Lutfi</h3>
               <p className="font-heading text-lg text-muted-foreground">Lutfi Firmansyah</p>
               <p className="font-body text-sm text-muted-foreground mt-1">
-                Putra dari Bpk. Alm. Syainul Irwan & Ibu Yusnizar Heniwati, S.St., M.Hum., Ph.D
+                Putra Pertama Dari Bapak Aiptu Eko Saprudin & Ibu Nuryanti
               </p>
             </div>
           </div>
