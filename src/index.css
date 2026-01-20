@@ -1,0 +1,269 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Wedding Theme - Elegant Gold & Cream */
+    --background: 40 20% 96%;
+    --foreground: 30 15% 20%;
+
+    --card: 40 25% 97%;
+    --card-foreground: 30 15% 20%;
+
+    --popover: 40 25% 97%;
+    --popover-foreground: 30 15% 20%;
+
+    --primary: 38 50% 55%;
+    --primary-foreground: 40 20% 98%;
+
+    --secondary: 35 30% 90%;
+    --secondary-foreground: 30 15% 25%;
+
+    --muted: 35 20% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    --accent: 38 55% 60%;
+    --accent-foreground: 40 20% 98%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 35 25% 85%;
+    --input: 35 25% 85%;
+    --ring: 38 50% 55%;
+
+    --radius: 0.5rem;
+
+    /* Custom Wedding Colors */
+    --gold: 38 50% 55%;
+    --gold-light: 40 45% 75%;
+    --gold-dark: 35 55% 40%;
+    --cream: 40 25% 97%;
+    --cream-dark: 35 20% 90%;
+    --rose: 350 40% 75%;
+    --charcoal: 30 15% 20%;
+
+    /* Fonts */
+    --font-display: 'Great Vibes', cursive;
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Montserrat', sans-serif;
+
+    /* Shadows */
+    --shadow-soft: 0 4px 20px -2px hsl(38 50% 55% / 0.15);
+    --shadow-elegant: 0 10px 40px -10px hsl(38 50% 55% / 0.25);
+    --shadow-glow: 0 0 30px hsl(38 50% 55% / 0.3);
+  }
+
+  .dark {
+    --background: 30 15% 10%;
+    --foreground: 40 20% 95%;
+
+    --card: 30 15% 12%;
+    --card-foreground: 40 20% 95%;
+
+    --popover: 30 15% 12%;
+    --popover-foreground: 40 20% 95%;
+
+    --primary: 38 50% 55%;
+    --primary-foreground: 30 15% 10%;
+
+    --secondary: 30 20% 18%;
+    --secondary-foreground: 40 20% 95%;
+
+    --muted: 30 15% 20%;
+    --muted-foreground: 40 15% 65%;
+
+    --accent: 38 55% 50%;
+    --accent-foreground: 30 15% 10%;
+
+    --border: 30 20% 25%;
+    --input: 30 20% 25%;
+    --ring: 38 50% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer components {
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  /* Gold Gradient Button */
+  .btn-gold {
+    @apply bg-primary text-primary-foreground px-8 py-3 rounded-sm;
+    @apply font-heading text-lg tracking-wider;
+    @apply transition-all duration-300;
+    @apply hover:shadow-elegant hover:scale-105;
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-dark)) 100%);
+  }
+
+  .btn-gold:hover {
+    background: linear-gradient(135deg, hsl(var(--gold-light)) 0%, hsl(var(--gold)) 100%);
+  }
+
+  /* Elegant Card */
+  .card-wedding {
+    @apply bg-card rounded-lg p-8;
+    box-shadow: var(--shadow-soft);
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply font-display text-5xl md:text-6xl text-primary mb-4;
+  }
+
+  .section-subtitle {
+    @apply font-heading text-xl md:text-2xl text-muted-foreground tracking-widest uppercase;
+  }
+
+  /* Divider */
+  .divider-ornament {
+    @apply flex items-center justify-center gap-4 my-8;
+  }
+
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: '';
+    @apply h-px w-16 md:w-24 bg-primary/30;
+  }
+
+  /* Floating Hearts Animation */
+  @keyframes float-up {
+    0% {
+      transform: translateY(100vh) rotate(0deg);
+      opacity: 0;
+    }
+    10% {
+      opacity: 1;
+    }
+    90% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(-100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  .floating-heart {
+    animation: float-up 15s linear infinite;
+  }
+
+  /* Shimmer Effect */
+  @keyframes shimmer {
+    0% {
+      background-position: -200% center;
+    }
+    100% {
+      background-position: 200% center;
+    }
+  }
+
+  .text-shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--gold-dark)) 0%,
+      hsl(var(--gold-light)) 25%,
+      hsl(var(--gold)) 50%,
+      hsl(var(--gold-light)) 75%,
+      hsl(var(--gold-dark)) 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 3s linear infinite;
+  }
+
+  /* Pulse Ring */
+  @keyframes pulse-ring {
+    0% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 hsl(var(--gold) / 0.7);
+    }
+    70% {
+      transform: scale(1);
+      box-shadow: 0 0 0 15px hsl(var(--gold) / 0);
+    }
+    100% {
+      transform: scale(0.95);
+      box-shadow: 0 0 0 0 hsl(var(--gold) / 0);
+    }
+  }
+
+  .pulse-ring {
+    animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+  }
+
+  /* Countdown Flip */
+  .countdown-box {
+    @apply bg-card rounded-lg p-4 min-w-[80px] md:min-w-[100px];
+    box-shadow: var(--shadow-soft);
+  }
+
+  .countdown-number {
+    @apply font-heading text-4xl md:text-5xl font-semibold text-primary;
+  }
+
+  .countdown-label {
+    @apply font-body text-xs md:text-sm text-muted-foreground uppercase tracking-wider mt-1;
+  }
+}
+
+@layer utilities {
+  .text-shadow-gold {
+    text-shadow: 0 2px 10px hsl(var(--gold) / 0.3);
+  }
+
+  .gradient-gold {
+    background: linear-gradient(135deg, hsl(var(--gold)) 0%, hsl(var(--gold-dark)) 100%);
+  }
+
+  .gradient-cream {
+    background: linear-gradient(180deg, hsl(var(--cream)) 0%, hsl(var(--cream-dark)) 100%);
+  }
+
+  .overlay-dark {
+    background: linear-gradient(180deg, 
+      hsl(30 15% 10% / 0.3) 0%, 
+      hsl(30 15% 10% / 0.5) 50%,
+      hsl(30 15% 10% / 0.7) 100%
+    );
+  }
+
+  .overlay-light {
+    background: linear-gradient(180deg, 
+      hsl(40 25% 97% / 0.7) 0%, 
+      hsl(40 25% 97% / 0.85) 50%,
+      hsl(40 25% 97% / 0.95) 100%
+    );
+  }
+}

@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- TODO: Set the document title to the name of your application -->
+    <title>The Wedding of Monica & Ghandur</title>
+    <meta name="description" content="Sabtu, 07 Februari 2026" />
+    <meta name="author" content="Monica & Ghandur" />
+
+    <!-- TODO: Update og:title to match your application name -->
+    <meta property="og:title" content="" />
+    <meta property="og:description" content="" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="" />
+    <meta name="twitter:image" content="" />
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Music Start</title>
+</head>
+<body>
+
+<p>Klik di mana saja untuk mulai musik 🎵</p>
+
+<audio id="bgm" src="lagu.mp3" loop></audio>
+
+<script>
+  document.addEventListener("click", function () {
+    const music = document.getElementById("bgm");
+    music.play();
+  }, { once: true });
+</script>
+
+</body>
+</html>
